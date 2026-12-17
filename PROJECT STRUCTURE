@@ -1,0 +1,29 @@
+ClaimSense/
+│
+├── backend/                  # YOUR WORK
+│   ├── main.py               # FastAPI application
+│   ├── database.py           # SQLite connection
+│   ├── models.py             # Data structures
+│   ├── schemas.py            # API request/response formats
+│   ├── routes/
+│   │   ├── claims.py         # Claim review APIs
+│   │   └── feedback.py       # Feedback API
+│   ├── services/
+│   │   ├── hindsight.py      # Memory retain and recall
+│   │   ├── agent.py          # AI reasoning
+│   │   └── claim_review.py   # Claim checking logic
+│   └── requirements.txt
+│
+├── frontend/                 # TEAMMATE'S WORK
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── data/
+│   └── synthetic_cases.json
+│
+├── docs/
+│   └── API_CONTRACT.md
+│
+├── .gitignore
+└── README.md
