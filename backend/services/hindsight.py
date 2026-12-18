@@ -45,7 +45,8 @@ def retain_feedback_in_hindsight(entry: Feedback) -> str:
     try:
         client.retain(bank_id=bank_id, content=content)
         return "stored"
-    except Exception:
+    except Exception as e:
+        print(f"HINDSIGHT_RETAIN_ERROR: {type(e).__name__}: {e}", flush=True)
         return "failed"
 
 
@@ -160,7 +161,8 @@ def recall_from_hindsight(payer: str, procedure: str, limit: int = 5) -> dict:
             "denial_reasons": list(dict.fromkeys(denial_reasons)),
             "corrections": list(dict.fromkeys(corrections)),
         }
-    except Exception:
+    except Exception as e:
+        print(f"HINDSIGHT_RECALL_ERROR: {type(e).__name__}: {e}", flush=True)
         return {
             "source": "hindsight_error",
             "memories": [],
