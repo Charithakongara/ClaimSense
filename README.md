@@ -306,6 +306,10 @@ ClaimSense does not guarantee claim approval or rejection.
 
 **Team Innov8**
 
+**Team Members- @itsmouni0212 , 
+@Charithakongara**
+
+
 A collaborative project involving frontend engineering, backend development, AI integration, memory architecture and product design.
 
 ---
