@@ -25,11 +25,16 @@ def submit_feedback(payload: FeedbackRequest, db: Session = Depends(get_db)):
         db.add(entry)
         db.commit()
         db.refresh(entry)
+        print("STEP 1: Feedback saved to SQLite", flush=True)
 
+        print("STEP 2: Starting Hindsight retain", flush=True)
         memory_status = retain_feedback_in_hindsight(entry)
+        print(f"STEP 3: Hindsight returned {memory_status}", flush=True)
+
         entry.memory_status = memory_status
         db.commit()
         db.refresh(entry)
+        print("STEP 4: Memory status updated in SQLite", flush=True)
 
         return FeedbackResponse(
             message="Feedback recorded",
@@ -42,7 +47,7 @@ def submit_feedback(payload: FeedbackRequest, db: Session = Depends(get_db)):
         )
     except Exception as e:
         db.rollback()
-        print(f"Error storing feedback: {e}")
+        print(f"Error storing feedback: {e}", flush=True)
         return FeedbackResponse(
             message=f"Failed to store feedback: {e}",
             claim_id=payload.claim_id,
