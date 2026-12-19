@@ -40,10 +40,11 @@ def submit_feedback(payload: FeedbackRequest, db: Session = Depends(get_db)):
             outcome_type=entry.outcome_type,
             memory_status=memory_status,
         )
-    except Exception:
+    except Exception as e:
         db.rollback()
+        print(f"Error storing feedback: {e}")
         return FeedbackResponse(
-            message="Failed to store feedback",
+            message=f"Failed to store feedback: {e}",
             claim_id=payload.claim_id,
             review_id=payload.review_id,
             reviewer_decision=payload.reviewer_decision,
@@ -57,6 +58,17 @@ def retry_feedback_sync(feedback_id: int, db: Session = Depends(get_db)):
     entry = db.query(Feedback).filter(Feedback.id == feedback_id).first()
     if not entry:
         raise HTTPException(status_code=404, detail="Feedback entry not found")
+
+    if entry.memory_status == "stored":
+        return FeedbackResponse(
+            message="Feedback already synced to Hindsight; skipped duplicate.",
+            id=entry.id,
+            claim_id=entry.claim_id,
+            review_id=entry.review_id,
+            reviewer_decision=entry.reviewer_decision,
+            outcome_type=entry.outcome_type,
+            memory_status=entry.memory_status,
+        )
 
     memory_status = retain_feedback_in_hindsight(entry)
     entry.memory_status = memory_status
